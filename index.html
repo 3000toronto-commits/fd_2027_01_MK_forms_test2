@@ -1,0 +1,525 @@
+
+<div id="fd-interactive-2">
+
+<style>
+#fd-interactive-2 {
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  color: #222;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+#fd-interactive-2 * {
+  box-sizing: border-box;
+}
+
+#fd-interactive-2 .fd-forms {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  margin-bottom: 16px;
+}
+
+#fd-interactive-2 .fd-report {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#fd-interactive-2 .fd-report-title {
+  padding: 9px 12px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #fff;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+}
+
+#fd-interactive-2 .fd-purple {
+  background: #EEE9F8;
+}
+
+#fd-interactive-2 .fd-purple .fd-report-title {
+  background: #60419F;
+}
+
+#fd-interactive-2 .fd-green {
+  background: #E2F3F1;
+}
+
+#fd-interactive-2 .fd-green .fd-report-title {
+  background: #087D69;
+}
+
+#fd-interactive-2 table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+  margin: 0;
+  background: transparent;
+}
+
+#fd-interactive-2 th,
+#fd-interactive-2 td {
+  padding: 8px 7px;
+  vertical-align: middle;
+  border: none;
+  background: transparent;
+}
+
+#fd-interactive-2 th {
+  font-size: 14px;
+  font-weight: bold;
+  text-align: right;
+  white-space: nowrap;
+}
+
+#fd-interactive-2 th:first-child {
+  text-align: left;
+}
+
+#fd-interactive-2 td:first-child {
+  font-size: 16px;
+  line-height: 1.25;
+  text-align: left;
+}
+
+#fd-interactive-2 .fd-code {
+  font-size: 14px;
+  color: #666;
+  display: inline;
+}
+
+#fd-interactive-2 td.fd-number {
+  font-size: 16px;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+#fd-interactive-2 td.fd-current {
+  font-weight: bold;
+}
+
+#fd-interactive-2 .fd-purple tr:not(:last-child) td,
+#fd-interactive-2 .fd-purple th {
+  border-bottom: 1px solid #D8CEE9;
+}
+
+#fd-interactive-2 .fd-green tr:not(:last-child) td,
+#fd-interactive-2 .fd-green th {
+  border-bottom: 1px solid #C6E2DE;
+}
+
+#fd-interactive-2 .fd-question {
+  font-size: 16px;
+  font-weight: bold;
+  margin: 0 0 3px;
+}
+
+#fd-interactive-2 .fd-instruction {
+  font-size: 14px;
+  color: #666;
+  margin: 0 0 7px;
+}
+
+#fd-interactive-2 .fd-option {
+  padding: 3px 7px;
+  margin: 2px 0;
+  border-radius: 5px;
+}
+
+#fd-interactive-2 .fd-option label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 15px;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+#fd-interactive-2 input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  margin: 2px 0 0;
+  accent-color: #60419F;
+  cursor: pointer;
+}
+
+#fd-interactive-2 .fd-correct {
+  background: #E2F3F1;
+}
+
+#fd-interactive-2 .fd-incorrect {
+  background: #FCECE9;
+}
+
+#fd-interactive-2 .fd-feedback {
+  font-size: 14px;
+  line-height: 1.35;
+  padding: 3px 0 4px 25px;
+}
+
+#fd-interactive-2 .fd-feedback-title {
+  font-weight: bold;
+  margin-bottom: 2px;
+}
+
+#fd-interactive-2 .fd-summary {
+  background: #EEE9F8;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 15px;
+  margin-top: 12px;
+  line-height: 1.4;
+}
+
+#fd-interactive-2 .fd-summary-title {
+  color: #60419F;
+  font-weight: bold;
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+#fd-interactive-2 .fd-button {
+  display: block;
+  width: 100%;
+  background: #60419F;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  margin-top: 12px;
+  cursor: pointer;
+}
+
+#fd-interactive-2 .fd-button:hover {
+  background: #503487;
+}
+
+#fd-interactive-2 .fd-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+@media (max-width: 650px) {
+  #fd-interactive-2 .fd-forms {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  #fd-interactive-2 .fd-report-title {
+    min-height: auto;
+  }
+}
+</style>
+
+<div id="fd-interactive-2-content"></div>
+
+<script>
+(function () {
+
+  const cases = [
+    {
+      f1: [
+        ["1150", "Основные средства", "180 000", "110 000"],
+        ["1410", "Заемные средства (долгосрочные)", "95 000", "70 000"],
+        ["1510", "Заемные средства (краткосрочные)", "45 000", "30 000"],
+        ["1520", "Кредиторская задолженность", "35 000", "33 000"]
+      ],
+
+      f2: [
+        ["2330", "Проценты к уплате", "(9 000)", "(15 000)"]
+      ],
+
+      options: [
+        {
+          text: "Полноту начисления процентов за отчетный период",
+          correct: true,
+          feedback: "Сопоставьте начисленные проценты с условиями кредитных договоров и фактическими сроками использования заемных средств."
+        },
+        {
+          text: "Обоснованность включения процентов в стоимость инвестиционных активов",
+          correct: true,
+          feedback: "Рост стоимости основных средств — повод проверить состав капитальных вложений и основания для капитализации процентов."
+        },
+        {
+          text: "Переклассификацию задолженности по срокам погашения как непосредственную причину снижения процентных расходов",
+          correct: false,
+          feedback: "Переклассификация долга из долгосрочного в краткосрочный сама по себе не меняет сумму начисленных процентов."
+        },
+        {
+          text: "Изменение процентных ставок и сроков привлечения заемных средств",
+          correct: true,
+          feedback: "Снижение ставок или привлечение значительной суммы заемных средств в конце года может объяснить динамику показателей."
+        }
+      ],
+
+      summary: "Запросите графики движения долга, условия кредитных договоров, расчет начисленных процентов и данные об их капитализации. Сумма долга на конец года не характеризует среднюю задолженность за период. Снижение процентных расходов может иметь экономическое объяснение."
+    },
+
+    {
+      f1: [
+        ["1520", "Кредиторская задолженность", "35 000", "60 000"],
+        ["1540", "Оценочные обязательства (краткосрочные)", "4 000", "18 000"],
+        ["1430", "Оценочные обязательства (долгосрочные)", "6 000", "8 000"]
+      ],
+
+      f2: [
+        ["2340", "Прочие доходы", "32 000", "8 000"],
+        ["2220", "Управленческие расходы", "(17 000)", "(24 000)"]
+      ],
+
+      options: [
+        {
+          text: "Обоснованность списания кредиторской задолженности",
+          correct: true,
+          feedback: "Проверьте основания для списания обязательств и корректность признания соответствующих доходов."
+        },
+        {
+          text: "Причины уменьшения оценочных обязательств: исполнение, пересмотр оценки или восстановление",
+          correct: true,
+          feedback: "Установите, какие операции привели к уменьшению оценочных обязательств и как они повлияли на финансовый результат."
+        },
+        {
+          text: "Полноту начисления новых обязательств за отчетный период",
+          correct: true,
+          feedback: "Сокращение обязательств и расходов может быть следствием того, что часть обязательств отчетного года не начислили."
+        },
+        {
+          text: "Полноту включения сумм погашенной кредиторской задолженности в прочие доходы",
+          correct: false,
+          feedback: "Обычное погашение ранее признанной кредиторской задолженности дохода не формирует."
+        }
+      ],
+
+      summary: "Снижение обязательств может быть связано с оплатой, исполнением, списанием или пересмотром оценки. Эти операции по-разному влияют на прибыль. Запросите данные о движении обязательств и основания для их уменьшения. Необоснованное списание или восстановление обязательств, как и пропуск новых начислений, может завысить прибыль."
+    },
+
+    {
+      f1: [
+        ["1370", "Нераспределенная прибыль (непокрытый убыток)", "142 000", "110 000"]
+      ],
+
+      f2: [
+        ["2400", "Чистая прибыль (убыток)", "58 000", "42 000"]
+      ],
+
+      options: [
+        {
+          text: "Распределение прибыли и начисление дивидендов",
+          correct: true,
+          feedback: "Начисленные дивиденды уменьшают нераспределенную прибыль, но не относятся к расходам отчетного периода."
+        },
+        {
+          text: "Исправление существенных ошибок прошлых лет и другие прямые корректировки капитала",
+          correct: true,
+          feedback: "Такие корректировки могут изменить нераспределенную прибыль, не затрагивая чистую прибыль отчетного года."
+        },
+        {
+          text: "Перенос накопленной дооценки в нераспределенную прибыль, если такие операции были",
+          correct: true,
+          feedback: "Перенос накопленной дооценки необходимо учитывать при сверке, хотя сам по себе он увеличивает нераспределенную прибыль."
+        },
+        {
+          text: "Полноту признания разницы в 26 млн руб. в составе расходов отчетного года",
+          correct: false,
+          feedback: "Расхождение между чистой прибылью и изменением нераспределенной прибыли не означает, что компания не признала расходы на эту сумму."
+        }
+      ],
+
+      summary: "Нераспределенная прибыль выросла на 32 млн руб. при чистой прибыли 58 млн руб. Необходимо объяснить разницу в 26 млн руб. с помощью отчета об изменениях капитала и расшифровок операций. Это не обязательно ошибка. Например, на величину нераспределенной прибыли могли повлиять начисленные дивиденды."
+    }
+  ];
+
+  let current = 0;
+
+  const root = document.getElementById("fd-interactive-2-content");
+
+  function report(title, color, rows, year1, year2) {
+    return `
+      <div class="fd-report ${color}">
+        <div class="fd-report-title">${title}</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Статья</th>
+              <th>${year1}</th>
+              <th>${year2}</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(row => `
+              <tr>
+                <td>
+                  <span class="fd-code">${row[0]}</span>&nbsp;${row[1]}
+                </td>
+                <td class="fd-number fd-current">${row[2]}</td>
+                <td class="fd-number">${row[3]}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  function render() {
+
+    const item = cases[current];
+
+    root.innerHTML = `
+      <div class="fd-forms">
+        ${report(
+          "Форма 1. Бухгалтерский баланс",
+          "fd-green",
+          item.f1,
+          "31.12.26",
+          "31.12.25"
+        )}
+
+        ${report(
+          "Форма 2. Отчет о финансовых результатах",
+          "fd-purple",
+          item.f2,
+          "2026",
+          "2025"
+        )}
+      </div>
+
+      <div class="fd-question">
+        Что необходимо перепроверить?
+      </div>
+
+      <div class="fd-instruction">
+        Выберите несколько вариантов.
+      </div>
+
+      <div class="fd-options">
+        ${item.options.map((option, i) => `
+          <div class="fd-option" data-index="${i}">
+            <label>
+              <input type="checkbox" value="${i}">
+              <span>${option.text}</span>
+            </label>
+          </div>
+        `).join("")}
+      </div>
+
+      <div class="fd-result"></div>
+
+      <button type="button" class="fd-button" disabled>
+        Проверить
+      </button>
+    `;
+
+    const inputs = Array.from(
+      root.querySelectorAll('input[type="checkbox"]')
+    );
+
+    const button = root.querySelector(".fd-button");
+
+    inputs.forEach(input => {
+      input.addEventListener("change", function () {
+        button.disabled = !inputs.some(el => el.checked);
+      });
+    });
+
+    button.addEventListener("click", checkAnswers);
+  }
+
+  function checkAnswers() {
+
+    const item = cases[current];
+
+    const inputs = Array.from(
+      root.querySelectorAll('input[type="checkbox"]')
+    );
+
+    let allCorrect = true;
+
+    inputs.forEach((input, i) => {
+
+      const option = item.options[i];
+      const isCorrect = input.checked === option.correct;
+      const optionBlock = input.closest(".fd-option");
+
+      if (!isCorrect) {
+        allCorrect = false;
+      }
+
+      input.disabled = true;
+
+      optionBlock.classList.add(
+        isCorrect ? "fd-correct" : "fd-incorrect"
+      );
+
+      let status;
+
+      if (option.correct && input.checked) {
+        status = "✓ Верно";
+      } else if (option.correct && !input.checked) {
+        status = "✕ Это направление тоже нужно проверить";
+      } else if (!option.correct && input.checked) {
+        status = "✕ Неверно";
+      } else {
+        status = "✓ Верно, не выбрали";
+      }
+
+      optionBlock.insertAdjacentHTML("beforeend", `
+        <div class="fd-feedback">
+          <div class="fd-feedback-title"
+            style="color:${isCorrect ? "#087D69" : "#B33D32"};">
+            ${status}
+          </div>
+          ${option.feedback}
+        </div>
+      `);
+    });
+
+    root.querySelector(".fd-result").innerHTML = `
+      <div class="fd-summary">
+        <div class="fd-summary-title">
+          ${allCorrect ? "Все верно!" : "Результат проверки"}
+        </div>
+        ${item.summary}
+      </div>
+    `;
+
+    const oldButton = root.querySelector(".fd-button");
+    const newButton = oldButton.cloneNode(true);
+
+    oldButton.replaceWith(newButton);
+
+    newButton.textContent =
+      current < cases.length - 1
+        ? "Следующая ситуация →"
+        : "Пройти еще раз";
+
+    newButton.addEventListener("click", function () {
+      current = current < cases.length - 1
+        ? current + 1
+        : 0;
+
+      render();
+
+      root.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    });
+  }
+
+  render();
+
+})();
+</script>
+
+</div>
